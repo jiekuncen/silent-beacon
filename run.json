@@ -1,0 +1,30 @@
+{
+  "chapter": 1,
+  "difficulty": "standard",
+  "turn": 1,
+  "phase": "play",
+  "resources": {
+    "o2": 85,
+    "power": 70,
+    "water": 60,
+    "morale": 65
+  },
+  "items": [
+    "工具箱",
+    "滤芯",
+    "医疗包",
+    "密封胶",
+    "焊枪",
+    "压缩口粮"
+  ],
+  "flags": [
+    "crew_all_alive"
+  ],
+  "used": [
+    "c1e20"
+  ],
+  "event": "c1e20",
+  "history": [],
+  "last": null,
+  "ending": null
+}

@@ -31,18 +31,19 @@ function playerToken() {
 }
 
 async function api(path, options) {
-  let body = {};
+  const opt = Object.assign({ headers: {} }, options || {});
+  opt.headers = Object.assign({ "Content-Type": "application/json" }, opt.headers);
+  const tok = playerToken();
+  if (tok) opt.headers["X-Player"] = tok;
+  const res = await fetch(path, opt);
+  let data;
   try {
-    body = options && options.body ? JSON.parse(options.body) : {};
+    data = await res.json();
   } catch (e) {
-    body = {};
+    data = { ok: false, error: "服务端返回了无法解析的内容" };
   }
-  try {
-    await SB.ready();
-  } catch (e) {
-    return { ok: false, error: "读取 data/game.json 失败：" + e.message };
-  }
-  return SB.handle(path, body);
+  if (!data.ok) toast(data.error || "操作失败", "err");
+  return data;
 }
 
 function esc(s) {
@@ -109,7 +110,7 @@ function renderHome() {
       <article class="ch-card ${lock ? "locked" : ""} ${c.hidden ? "hidden-ch" : ""}" data-chapter="${c.id}">
         <div class="ch-thumb">
           <span class="ch-code">${esc(c.code)}</span>
-          <img src="${esc(c.illustration)}" alt="${esc(c.title)}">
+          <img src="/static/img/${esc(c.illustration)}" alt="${esc(c.title)}">
         </div>
         <div class="ch-body">
           <h4>${c.hidden ? "隐藏 · " : ""}${esc(c.title)}</h4>
@@ -219,7 +220,7 @@ function renderGame(gained) {
 
   $("#game-code").textContent = `${ch.code} · ${ch.place}`;
   $("#game-title").textContent = ch.title;
-  $("#game-art").src = `${ch.illustration || "ch1.jpg"}`;
+  $("#game-art").src = `/static/img/${ch.illustration || "ch1.jpg"}`;
   $("#game-art-cap").textContent = ch.tagline || ch.place;
   $("#turn-label").textContent = `TURN ${String(v.turn).padStart(2, "0")}/${v.turns}`;
   $("#progress-fill").style.width = v.progress + "%";
@@ -347,7 +348,7 @@ function showEnding() {
   $("#overlay-ending").innerHTML = `
     <div class="ending-card ${e.key}">
       <div class="ending-art">
-        <img src="ch${v.chapter.id}_${e.key}.jpg" alt="${esc(e.name)}">
+        <img src="/static/img/endings/ch${v.chapter.id}_${e.key}.jpg" alt="${esc(e.name)}">
       </div>
       <p class="ending-key">${esc(v.chapter.code)} · 结局 · ${{ perfect: "PERFECT", survive: "SURVIVE", fail: "LOST" }[e.key] || ""}</p>
       <h2>${esc(e.name)}</h2>
