@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>沉默的四方 · Silent Beacon</title>
+<link rel="stylesheet" href="static/css/style.css">
+</head>
+<body>
+<div class="bg-grid" aria-hidden="true"></div>
+<div class="scanlines" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark">◈</span>
+    <div class="brand-text">
+      <h1>沉默的四方</h1>
+      <p>SILENT BEACON · 四章生存叙事</p>
+    </div>
+  </div>
+  <div class="topbar-mid" id="topbar-mid"></div>
+  <div class="topbar-actions">
+    <button class="btn ghost" id="btn-gallery">图鉴 / 成就</button>
+    <button class="btn ghost" id="btn-home">章节选择</button>
+    <button class="btn ghost danger" id="btn-reset">清空存档</button>
+  </div>
+</header>
+
+<main id="screen-home" class="screen">
+  <section class="hero">
+    <div class="hero-text">
+      <p class="eyebrow">CHAPTER 01 — 04 · TERMINAL</p>
+      <h2>在氧气耗尽之前，<br>做一个决定。</h2>
+      <p class="lede">四个封闭空间，四套资源，每章三种结局。活着走完上一章，才能打开下一扇门。四章全部完美通关，会有一条隐藏的最后一个夜晚。</p>
+      <div class="hero-stats" id="hero-stats"></div>
+    </div>
+    <div class="hero-art">
+      <img id="hero-img" alt="章节插图" src="ch1.jpg">
+      <div class="hero-art-mask"></div>
+      <div class="hero-art-cap" id="hero-cap">静默轨道 · 深空飞船「苍岭号」</div>
+    </div>
+  </section>
+
+  <section class="chapter-grid" id="chapter-grid"></section>
+
+  <section class="home-foot">
+    <div class="foot-block">
+      <p class="eyebrow">难度</p>
+      <div class="diff-row" id="diff-block"></div>
+      <p class="diff-desc" id="diff-desc"></p>
+    </div>
+    <div class="foot-block">
+      <p class="eyebrow">进行中的对局</p>
+      <div id="resume-block" class="resume-row"></div>
+    </div>
+  </section>
+</main>
+
+<main id="screen-game" class="screen hidden">
+  <aside class="panel side">
+    <div class="panel-head"><span>生存状态</span><span class="mono" id="turn-label"></span></div>
+    <div class="res-list" id="res-list"></div>
+
+    <div class="panel-head sub">目标</div>
+    <ul class="objective-list" id="objective-list"></ul>
+
+    <div class="panel-head sub">背包 <span class="mono" id="item-count"></span></div>
+    <div class="item-list" id="item-list"></div>
+  </aside>
+
+  <section class="panel main-panel">
+    <div class="game-art">
+      <img id="game-art" alt="章节插图" src="ch1.jpg">
+      <span class="game-art-cap" id="game-art-cap"></span>
+    </div>
+    <div class="chapter-strip">
+      <div class="strip-left">
+        <p class="eyebrow" id="game-code"></p>
+        <h3 id="game-title"></h3>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-bar"><i id="progress-fill"></i></div>
+        <span class="mono" id="progress-text"></span>
+      </div>
+    </div>
+
+    <div class="event-wrap" id="event-wrap"></div>
+
+    <div class="log-wrap">
+      <div class="panel-head sub">航行日志</div>
+      <div class="log-list" id="log-list"></div>
+    </div>
+  </section>
+</main>
+
+<div id="overlay-ending" class="overlay hidden"></div>
+<div id="modal" class="overlay hidden"><div class="modal-card" id="modal-card"></div></div>
+<div id="toast-area"></div>
+
+<script src="engine.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
