@@ -880,6 +880,12 @@
   global.SB = {
     ready: function () {
       if (DATA) return Promise.resolve(DATA);
+      // 优先用内嵌数据（<script src="game-data.js"> 写入 window.SB_GAME_DATA），
+      // 这样即使浏览器/网络屏蔽了 fetch 或 .json 请求，游戏也能开局。
+      if (global.SB_GAME_DATA) {
+        DATA = global.SB_GAME_DATA;
+        return Promise.resolve(DATA);
+      }
       if (!loading) {
         loading = fetch("game.json", { cache: "no-store" })
           .then((r) => {
